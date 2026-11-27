@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roma stats</title>
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --bg: #0d0c10; --panel: #17151d; --line: #2a2733; --text: #ece9f2; --dim: #a29db0; --pink: #d64060; --gold: #f2c14e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 16px; }
+  h1 { margin: 0 0 4px; font-size: 30px; text-transform: uppercase; letter-spacing: .02em; }
+  .sub { color: var(--dim); margin: 0 0 28px; font-size: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .tile .k { color: var(--dim); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .tile .v { font-size: 44px; font-weight: 800; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .tile.dl .v { color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; margin-top: 30px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .note { color: var(--dim); font-size: 13px; margin-top: 22px; }
+  a { color: #ff5d7f; }
+  #err { color: #ff8a8a; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Roma stats</h1>
+  <p class="sub">Live from GitHub · <span id="when">loading…</span> · <a href="./">back to the site</a></p>
+  <div class="tiles">
+    <div class="tile dl"><div class="k">Downloads</div><div class="v" id="dl">–</div></div>
+    <div class="tile"><div class="k">Visitors (unique browsers)</div><div class="v" id="vis">–</div></div>
+    <div class="tile"><div class="k">Page views</div><div class="v" id="views">–</div></div>
+  </div>
+  <table id="tbl" hidden>
+    <thead><tr><th>Version</th><th>File</th><th>Published</th><th style="text-align:right">Downloads</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="err"></div>
+  <p class="note">Counted by GitHub itself, no outside services. Downloads = times the zip was downloaded.
+    Visitors = browsers that opened the site (counted once each). Page views = every time the site was opened.
+    This page doesn't count itself. GitHub can take a few minutes to update the numbers.</p>
+</div>
+<script>
+(function () {
+  var OWNER = "chiazorbryan-crypto", REPO = "roma";
+  function set(id, n) { document.getElementById(id).textContent = n.toLocaleString(); }
+  fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=100")
+    .then(function (r) { if (!r.ok) throw new Error("GitHub said " + r.status + (r.status === 403 ? " (too many requests from this network - try again in an hour)" : "")); return r.json(); })
+    .then(function (rels) {
+      var dl = 0, views = 0, vis = 0, rows = document.getElementById("rows");
+      rels.forEach(function (rel) {
+        (rel.assets || []).forEach(function (a) {
+          if (rel.tag_name === "counter") {
+            if (a.name === "view.gif") views = a.download_count;
+            if (a.name === "visitor.gif") vis = a.download_count;
+            return;
+          }
+          dl += a.download_count;
+          var tr = document.createElement("tr");
+          [rel.name || rel.tag_name, a.name, new Date(rel.published_at).toLocaleDateString(), a.download_count.toLocaleString()].forEach(function (t, i) {
+            var td = document.createElement("td"); td.textContent = t; if (i === 3) td.className = "n"; tr.appendChild(td);
+          });
+          rows.appendChild(tr);
+        });
+      });
+      set("dl", dl); set("vis", vis); set("views", views);
+      document.getElementById("tbl").hidden = !rows.children.length;
+      document.getElementById("when").textContent = "updated " + new Date().toLocaleTimeString();
+    })
+    .catch(function (e) { document.getElementById("err").textContent = "Couldn't load the numbers: " + e.message; document.getElementById("when").textContent = "not loaded"; });
+})();
+</script>
+</body>
+</html>

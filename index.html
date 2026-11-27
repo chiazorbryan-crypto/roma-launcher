@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roma — GTA San Andreas co-op</title>
+<meta name="description" content="Roma: play GTA San Andreas together on the same Wi-Fi, hotspot or cable. Free download.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --bg: #0d0c10; --panel: #17151d; --line: #2a2733; --text: #ece9f2; --dim: #a29db0;
+    --pink: #d64060; --pink2: #ff5d7f; --gold: #f2c14e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color: var(--pink2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header.hero { position: relative; min-height: clamp(520px, 88vh, 820px); display: flex; align-items: flex-end;
+    background: linear-gradient(180deg, rgba(13,12,16,.15) 0%, rgba(13,12,16,.55) 55%, var(--bg) 100%),
+                url("img/hero.jpg") center/cover no-repeat; }
+  nav { position: absolute; top: 0; left: 0; right: 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav a.small { color: var(--text); text-decoration: none; font-size: 14px; opacity: .85; margin-left: 18px; }
+  nav a.small:hover { opacity: 1; }
+  .hero-text { padding-bottom: 64px; }
+  h1 { font-size: clamp(44px, 9vw, 92px); line-height: .95; margin: 0 0 14px; font-weight: 900;
+       letter-spacing: -.02em; text-transform: uppercase; }
+  h1 span { color: var(--pink); }
+  .tag { font-size: clamp(17px, 2.4vw, 21px); color: #d8d4e2; max-width: 620px; margin: 0 0 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 10px;
+         font-weight: 800; font-size: 17px; text-decoration: none; letter-spacing: .02em; }
+  .btn.main { background: var(--pink); color: #fff; box-shadow: 0 8px 30px rgba(214,64,96,.35); }
+  .btn.main:hover { background: var(--pink2); }
+  .btn.ghost { color: var(--text); border: 1px solid #4a4556; background: rgba(13,12,16,.4); }
+  .meta { color: var(--dim); font-size: 14px; margin-top: 12px; }
+  #dl-count { color: var(--gold); font-weight: 700; }
+
+  section { padding: 72px 0 8px; }
+  h2 { font-size: clamp(28px, 4.5vw, 40px); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .01em; }
+  .lead { color: var(--dim); margin: 0 0 30px; max-width: 680px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .card div { padding: 16px 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 26px;
+          margin: 0; padding: 0; list-style: none; }
+  .list li { padding-left: 22px; position: relative; color: #d6d2df; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px;
+                     border-radius: 2px; background: var(--pink); }
+
+  .steps { counter-reset: s; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+              padding: 16px 18px 16px 64px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 14px; width: 32px; height: 32px;
+                      border-radius: 50%; background: var(--pink); color: #fff; font-weight: 800;
+                      display: grid; place-items: center; }
+  .steps b { color: #fff; }
+  .note { background: #1e1a14; border: 1px solid #4d3f1e; color: #e8d7a8; border-radius: 12px; padding: 14px 18px; margin-top: 18px; font-size: 15px; }
+
+  .big-dl { text-align: center; padding: 72px 0; }
+  footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; padding: 26px 0 40px; margin-top: 40px; }
+  @media (max-width: 600px) {
+    header.hero { min-height: clamp(560px, 92vh, 860px); }
+    nav a.small { display: none; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav><div class="wrap">
+    <div class="brand"><img src="img/icon.png" alt="">Roma</div>
+    <div><a class="small" href="#features">Features</a><a class="small" href="#install">Install</a><a class="small" href="#download">Download</a></div>
+  </div></nav>
+  <div class="wrap hero-text">
+    <h1>San Andreas,<br><span>together.</span></h1>
+    <p class="tag">Roma turns GTA San Andreas into co-op for up to 3 players on the same Wi-Fi, a hotspot or a cable.
+       Ride in each other's cars, jack each other, fight, and keep your own save.</p>
+    <div class="btns">
+      <a class="btn main dl-link" href="https://github.com/chiazorbryan-crypto/roma/releases/latest/download/Roma-Launcher.zip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        Download Roma</a>
+      <a class="btn ghost" href="#install">How to install</a>
+    </div>
+    <div class="meta">Free · Windows · GTA San Andreas 1.0 US · <span id="dl-count"></span></div>
+  </div>
+</header>
+
+<section id="features"><div class="wrap">
+  <h2>What you get</h2>
+  <p class="lead">Each player runs their own game and their own save. Roma keeps the two worlds in step, so you see the same cars, people and fights.</p>
+  <div class="features">
+    <div class="card"><img src="img/drive.jpg" alt="Driving to Las Venturas" loading="lazy"><div>
+      <h3>Drive anywhere together</h3><p>Same car model, colours, speed and steering in every game, from Grove Street to Las Venturas.</p></div></div>
+    <div class="card"><img src="img/passenger.jpg" alt="Sitting in a friend's car" loading="lazy"><div>
+      <h3>Pick your door</h3><p>Right doors put you in as a passenger, the back-left door gets you the back seat, the driver's door jacks them.</p></div></div>
+    <div class="card"><img src="img/jack.jpg" alt="Carjacking a friend" loading="lazy"><div>
+      <h3>Real carjacks</h3><p>Pull your friend out with the real animation. They hit the ground in their game too and the car is yours.</p></div></div>
+    <div class="card"><img src="img/damage.jpg" alt="Damaged car" loading="lazy"><div>
+      <h3>Car damage that matches</h3><p>Dents, missing doors and bumpers, flat tyres, broken lights, smoke and dirt look the same for everyone. Shoot their car and it breaks in their game.</p></div></div>
+    <div class="card"><img src="img/cj.jpg" alt="CJ with your clothes" loading="lazy"><div>
+      <h3>Your CJ, your gym</h3><p>Your clothes, haircut and tattoos, how fat or muscular you are, and the fighting style you learned at the gym.</p></div></div>
+    <div class="card"><img src="img/pvp.jpg" alt="Fighting" loading="lazy"><div>
+      <h3>PvP, cops and traffic</h3><p>Shoot, punch or run each other over (the host can switch it off). You see the same traffic, people and cops chasing your friend.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>And also</h2>
+  <ul class="list">
+    <li>No internet needed: Wi-Fi, PC or phone hotspot, or a network cable</li>
+    <li>Games on your network are found by themselves</li>
+    <li>Your own money, weapons, wanted level and story</li>
+    <li>F5 saves your game anywhere (not during missions)</li>
+    <li>The host can ask everyone to save, and each player decides</li>
+    <li>Map icons and nametags (the host decides)</li>
+    <li>Smooth mode for laptops and weaker graphics cards</li>
+    <li>Smooth movement even on a laggy hotspot</li>
+    <li>Leaves CLEO, your other mods and your saves alone</li>
+    <li>100% save with empty garages included</li>
+  </ul>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="lead">Every player does this once on their own PC.</p>
+  <ol class="steps">
+    <li><b>You need</b> GTA San Andreas 1.0 US with <b>Modloader</b> installed (modloader.asi and a "modloader" folder in your GTA folder).</li>
+    <li><b>Download</b> Roma-Launcher.zip and unzip it anywhere, for example your Desktop.</li>
+    <li><b>Open "Roma Launcher.exe"</b>, press Browse next to "GTA San Andreas folder" and pick the folder with gta_sa.exe.</li>
+    <li>Press <b>"Install Roma into GTA"</b>. It should say "Roma is installed in this GTA".</li>
+    <li><b>One player presses "Host game"</b>, the others pick that game under "Games found" and press <b>"Join game"</b>. Keep the launcher open while you play.</li>
+  </ol>
+  <div class="note">The first time you host, Windows asks to let Roma Launcher on the network: press <b>Allow</b>. On a hotspot, press <b>"Fix firewall"</b> once on the host PC. The full guide ("HOW TO INSTALL AND PLAY.txt") is in the zip.</div>
+</div></section>
+
+<section id="download" class="big-dl"><div class="wrap">
+  <h2>Ready?</h2>
+  <p class="lead" style="margin:0 auto 26px">One zip, about 0.6 MB. Free.</p>
+  <a class="btn main dl-link" href="https://github.com/chiazorbryan-crypto/roma/releases/latest/download/Roma-Launcher.zip">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+    Download Roma</a>
+  <div class="meta"><a href="https://github.com/chiazorbryan-crypto/roma/releases">All versions</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  Roma is a free fan-made mod. It is not made by or affiliated with Rockstar Games. You need your own copy of GTA San Andreas.
+</div></footer>
+
+<script>
+(function () {
+  var OWNER = "chiazorbryan-crypto", REPO = "roma";
+  var COUNTER = "https://github.com/" + OWNER + "/" + REPO + "/releases/download/counter/";
+
+  // Visit counter: GitHub counts every download of a release file, so the page "downloads" a 1-pixel
+  // file from the counter release. view.gif = every page view, visitor.gif = once per browser.
+  function hit(file) {
+    try { fetch(COUNTER + file + "?t=" + Date.now(), { mode: "no-cors", cache: "no-store", credentials: "omit" }).catch(function () {}); } catch (e) {}
+  }
+  hit("view.gif");
+  var seen = false;
+  try { seen = localStorage.getItem("roma_seen") === "1"; } catch (e) {}
+  if (!seen) { hit("visitor.gif"); try { localStorage.setItem("roma_seen", "1"); } catch (e) {} }
+
+  // Download count, straight from GitHub.
+  fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=100")
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rels) {
+      var n = 0;
+      rels.forEach(function (rel) {
+        if (rel.tag_name === "counter") return;
+        (rel.assets || []).forEach(function (a) { if (/\.zip$/i.test(a.name)) n += a.download_count; });
+      });
+      if (n > 0) document.getElementById("dl-count").textContent = n.toLocaleString() + (n === 1 ? " download" : " downloads");
+    }).catch(function () {});
+})();
+</script>
+</body>
+</html>
