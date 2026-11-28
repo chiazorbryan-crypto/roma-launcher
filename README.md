@@ -1,5 +1,7 @@
 # Roma Launcher — GTA San Andreas Multiplayer & Co-op (free)
 
+*Created by **B0nX**.*
+
 **Roma Launcher** is a free **GTA San Andreas multiplayer** mod: host or join a **GTA SA co-op** game with up to 3 players on the same **Wi-Fi, hotspot or LAN cable**. No internet, no servers, no accounts.
 
 **Website:** https://chiazorbryan-crypto.github.io/roma-launcher/
@@ -26,4 +28,5 @@ The full guide is in the zip (`HOW TO INSTALL AND PLAY.txt`).
 
 *Also searched as: Roma Luncher, Roma GTA SA, GTA SA LAN multiplayer, San Andreas co-op mod, GTA SA multiplayer host.*
 
-Roma Launcher is a free fan-made mod, not made by or affiliated with Rockstar Games. You need your own copy of GTA San Andreas.
+## Disclaimer
+Roma Launcher is an unofficial, fan-made mod. It is not made by, affiliated with or endorsed by Rockstar Games or Take-Two Interactive. It needs your own legal copy of the original GTA San Andreas to work - the game is not included. I do not own or claim any rights to Grand Theft Auto, GTA San Andreas or any of its assets, files, names or trademarks; they belong to their owners.
