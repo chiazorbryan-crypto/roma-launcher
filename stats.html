@@ -45,9 +45,21 @@
   <p class="note">Counted by GitHub itself, no outside services. Downloads = times the zip was downloaded.
     Visitors = browsers that opened the site (counted once each). Page views = every time the site was opened.
     This page doesn't count itself. GitHub can take a few minutes to update the numbers.</p>
+  <p class="note" id="me"></p>
 </div>
 <script>
 (function () {
+  // Opening this page marks this browser as the owner's: its visits to the site are no longer counted.
+  var me = document.getElementById("me");
+  function showMe() {
+    var off = false; try { off = localStorage.getItem("roma_nocount") === "1"; } catch (e) {}
+    me.textContent = off ? "Your visits from this browser are not counted. " : "Your visits from this browser are counted. ";
+    var a = document.createElement("a"); a.href = "#"; a.textContent = off ? "Count them again" : "Stop counting them";
+    a.onclick = function (e) { e.preventDefault(); try { if (off) localStorage.removeItem("roma_nocount"); else localStorage.setItem("roma_nocount", "1"); } catch (x) {} showMe(); };
+    me.appendChild(a);
+  }
+  try { if (localStorage.getItem("roma_nocount_set") !== "1") { localStorage.setItem("roma_nocount", "1"); localStorage.setItem("roma_nocount_set", "1"); } } catch (e) {}
+  showMe();
   var OWNER = "chiazorbryan-crypto", REPO = "roma-launcher";
   function set(id, n) { document.getElementById(id).textContent = n.toLocaleString(); }
   fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=100")

@@ -246,10 +246,15 @@
   function hit(file) {
     try { fetch(COUNTER + file + "?t=" + Date.now(), { mode: "no-cors", cache: "no-store", credentials: "omit" }).catch(function () {}); } catch (e) {}
   }
-  hit("view.gif");
-  var seen = false;
-  try { seen = localStorage.getItem("roma_seen") === "1"; } catch (e) {}
-  if (!seen) { hit("visitor.gif"); try { localStorage.setItem("roma_seen", "1"); } catch (e) {} }
+  // Not counted: the owner's browsers (opened stats.html once), "?nocount" links and automated test browsers.
+  var skip = /[?&]nocount\b/.test(location.search) || navigator.webdriver || /Headless/i.test(navigator.userAgent);
+  try { if (/[?&]nocount\b/.test(location.search)) localStorage.setItem("roma_nocount", "1"); skip = skip || localStorage.getItem("roma_nocount") === "1"; } catch (e) {}
+  if (!skip) {
+    hit("view.gif");
+    var seen = false;
+    try { seen = localStorage.getItem("roma_seen") === "1"; } catch (e) {}
+    if (!seen) { hit("visitor.gif"); try { localStorage.setItem("roma_seen", "1"); } catch (e) {} }
+  }
 
   // Download count, straight from GitHub.
   fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=100")
