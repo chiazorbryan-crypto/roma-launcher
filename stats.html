@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Roma stats</title>
+<title>Roma Launcher stats</title>
 <link rel="icon" href="img/icon.png">
 <style>
   :root { --bg: #0d0c10; --panel: #17151d; --line: #2a2733; --text: #ece9f2; --dim: #a29db0; --pink: #d64060; --gold: #f2c14e; }
@@ -48,7 +48,7 @@
 </div>
 <script>
 (function () {
-  var OWNER = "chiazorbryan-crypto", REPO = "roma";
+  var OWNER = "chiazorbryan-crypto", REPO = "roma-launcher";
   function set(id, n) { document.getElementById(id).textContent = n.toLocaleString(); }
   fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=100")
     .then(function (r) { if (!r.ok) throw new Error("GitHub said " + r.status + (r.status === 403 ? " (too many requests from this network - try again in an hour)" : "")); return r.json(); })

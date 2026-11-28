@@ -3,9 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roma — GTA San Andreas co-op</title>
-<meta name="description" content="Roma: play GTA San Andreas together on the same Wi-Fi, hotspot or cable. Free download.">
+<title>Roma Launcher - GTA San Andreas Multiplayer &amp; Co-op (Free Download) | GTA SA LAN Host</title>
+<meta name="description" content="Roma Launcher is a free GTA San Andreas multiplayer and co-op mod. Host or join a GTA SA game with up to 3 friends on the same Wi-Fi, hotspot or LAN cable - no internet needed. Ride together, carjack, PvP, synced car damage.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chiazorbryan-crypto.github.io/roma-launcher/">
+<meta name="theme-color" content="#d64060">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roma Launcher">
+<meta property="og:title" content="Roma Launcher - GTA San Andreas Multiplayer & Co-op">
+<meta property="og:description" content="Free GTA SA multiplayer: host or join a San Andreas co-op game on Wi-Fi, hotspot or LAN cable. No internet needed.">
+<meta property="og:url" content="https://chiazorbryan-crypto.github.io/roma-launcher/">
+<meta property="og:image" content="https://chiazorbryan-crypto.github.io/roma-launcher/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Roma Launcher",
+  "alternateName": ["Roma", "Roma Launcher GTA SA", "Roma GTA San Andreas multiplayer", "Roma Luncher"],
+  "description": "Free GTA San Andreas multiplayer and co-op mod and launcher. Host or join a GTA SA game with up to 3 players on the same Wi-Fi, hotspot or LAN cable.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows",
+  "url": "https://chiazorbryan-crypto.github.io/roma-launcher/",
+  "downloadUrl": "https://github.com/chiazorbryan-crypto/roma-launcher/releases/latest/download/Roma-Launcher.zip",
+  "image": "https://chiazorbryan-crypto.github.io/roma-launcher/img/hero.jpg",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <style>
   :root {
     --bg: #0d0c10; --panel: #17151d; --line: #2a2733; --text: #ece9f2; --dim: #a29db0;
@@ -28,9 +53,12 @@
   nav a.small { color: var(--text); text-decoration: none; font-size: 14px; opacity: .85; margin-left: 18px; }
   nav a.small:hover { opacity: 1; }
   .hero-text { padding-bottom: 64px; }
-  h1 { font-size: clamp(44px, 9vw, 92px); line-height: .95; margin: 0 0 14px; font-weight: 900;
-       letter-spacing: -.02em; text-transform: uppercase; }
-  h1 span { color: var(--pink); }
+  h1.kicker { font-size: clamp(14px, 1.8vw, 17px); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px;
+              color: #fff; font-weight: 800; }
+  h1.kicker span { color: var(--pink2); }
+  .slogan { font-size: clamp(44px, 9vw, 92px); line-height: .95; margin: 0 0 14px; font-weight: 900;
+            letter-spacing: -.02em; text-transform: uppercase; }
+  .slogan span { color: var(--pink); }
   .tag { font-size: clamp(17px, 2.4vw, 21px); color: #d8d4e2; max-width: 620px; margin: 0 0 26px; }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 10px;
@@ -68,6 +96,10 @@
   .note { background: #1e1a14; border: 1px solid #4d3f1e; color: #e8d7a8; border-radius: 12px; padding: 14px 18px; margin-top: 18px; font-size: 15px; }
 
   .big-dl { text-align: center; padding: 72px 0; }
+  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 700; color: #fff; }
+  .faq p { margin: 10px 0 0; color: #d6d2df; }
+  code { background: #2a2420; padding: 1px 6px; border-radius: 5px; font-size: 14px; }
   footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; padding: 26px 0 40px; margin-top: 40px; }
   @media (max-width: 600px) {
     header.hero { min-height: clamp(560px, 92vh, 860px); }
@@ -80,15 +112,16 @@
 
 <header class="hero">
   <nav><div class="wrap">
-    <div class="brand"><img src="img/icon.png" alt="">Roma</div>
-    <div><a class="small" href="#features">Features</a><a class="small" href="#install">Install</a><a class="small" href="#download">Download</a></div>
+    <div class="brand"><img src="img/icon.png" alt="Roma Launcher icon">Roma Launcher</div>
+    <div><a class="small" href="#features">Features</a><a class="small" href="#install">Install</a><a class="small" href="#faq">FAQ</a><a class="small" href="#download">Download</a></div>
   </div></nav>
   <div class="wrap hero-text">
-    <h1>San Andreas,<br><span>together.</span></h1>
-    <p class="tag">Roma turns GTA San Andreas into co-op for up to 3 players on the same Wi-Fi, a hotspot or a cable.
-       Ride in each other's cars, jack each other, fight, and keep your own save.</p>
+    <h1 class="kicker">Roma Launcher <span>· GTA San Andreas multiplayer</span></h1>
+    <div class="slogan">San Andreas,<br><span>together.</span></div>
+    <p class="tag">Roma Launcher turns GTA San Andreas into multiplayer co-op for up to 3 players on the same Wi-Fi, a hotspot or a LAN cable.
+       Host a game, your friends join. Ride in each other's cars, jack each other, fight, and keep your own save.</p>
     <div class="btns">
-      <a class="btn main dl-link" href="https://github.com/chiazorbryan-crypto/roma/releases/latest/download/Roma-Launcher.zip">
+      <a class="btn main dl-link" href="https://github.com/chiazorbryan-crypto/roma-launcher/releases/latest/download/Roma-Launcher.zip">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
         Download Roma</a>
       <a class="btn ghost" href="#install">How to install</a>
@@ -98,7 +131,7 @@
 </header>
 
 <section id="features"><div class="wrap">
-  <h2>What you get</h2>
+  <h2>GTA SA multiplayer, the co-op way</h2>
   <p class="lead">Each player runs their own game and their own save. Roma keeps the two worlds in step, so you see the same cars, people and fights.</p>
   <div class="features">
     <div class="card"><img src="img/drive.jpg" alt="Driving to Las Venturas" loading="lazy"><div>
@@ -143,24 +176,53 @@
     <li><b>One player presses "Host game"</b>, the others pick that game under "Games found" and press <b>"Join game"</b>. Keep the launcher open while you play.</li>
   </ol>
   <div class="note">The first time you host, Windows asks to let Roma Launcher on the network: press <b>Allow</b>. On a hotspot, press <b>"Fix firewall"</b> once on the host PC. The full guide ("HOW TO INSTALL AND PLAY.txt") is in the zip.</div>
+  <div class="note"><b>Using the VHud mod?</b> Leave VHud's <b>Landing Page</b> setting <b>on</b>. With it off, VHud loads saves without
+    creating the player and the game crashes when a save loads (even without Roma). It's in VHud's settings, or in
+    <code>VHud\ufiles\settings.xml</code>: <code>&lt;LandingPage value="true" /&gt;</code>.</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details open><summary>What is Roma Launcher?</summary>
+      <p>Roma Launcher is a free multiplayer mod for GTA San Andreas (GTA SA). One player hosts, up to 2 friends join, and you play
+      San Andreas together in co-op. It's an app plus a small plugin for the game. (Some people search for it as "Roma Luncher" or
+      "Roma GTA SA multiplayer" - it's the same thing.)</p></details>
+    <details><summary>How do I host a GTA San Andreas multiplayer game?</summary>
+      <p>Open Roma Launcher, type your name, press <b>Host game</b>. GTA starts; load your save. Your friends open Roma Launcher on
+      their PCs, click your game under "Games found" and press <b>Join game</b>.</p></details>
+    <details><summary>Do I need internet?</summary>
+      <p>No. Roma works over your own network: the same Wi-Fi or router, a PC or phone hotspot (even with no data), or a network cable
+      straight between two PCs (LAN).</p></details>
+    <details><summary>Is it like SA-MP or MTA?</summary>
+      <p>It's a different idea: no servers or accounts. Each player keeps their own single-player save, story progress, money and
+      weapons, and Roma keeps your worlds in step when you're near each other - same cars, traffic, cops, fights and car damage.</p></details>
+    <details><summary>Which GTA San Andreas version do I need?</summary>
+      <p>GTA San Andreas 1.0 US (the classic PC version) with Modloader installed. It works alongside CLEO and most other mods.</p></details>
+    <details><summary>The game crashes when my save loads. What do I do?</summary>
+      <p>If you use the VHud mod, turn VHud's <b>Landing Page</b> back on (see the Install section). With it off, VHud loads saves its
+      own way and the player is never created.</p></details>
+    <details><summary>Is it free?</summary>
+      <p>Yes, completely free. You need your own copy of GTA San Andreas.</p></details>
+  </div>
 </div></section>
 
 <section id="download" class="big-dl"><div class="wrap">
   <h2>Ready?</h2>
   <p class="lead" style="margin:0 auto 26px">One zip, about 0.6 MB. Free.</p>
-  <a class="btn main dl-link" href="https://github.com/chiazorbryan-crypto/roma/releases/latest/download/Roma-Launcher.zip">
+  <a class="btn main dl-link" href="https://github.com/chiazorbryan-crypto/roma-launcher/releases/latest/download/Roma-Launcher.zip">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
     Download Roma</a>
-  <div class="meta"><a href="https://github.com/chiazorbryan-crypto/roma/releases">All versions</a></div>
+  <div class="meta"><a href="https://github.com/chiazorbryan-crypto/roma-launcher/releases">All versions</a></div>
 </div></section>
 
 <footer><div class="wrap">
-  Roma is a free fan-made mod. It is not made by or affiliated with Rockstar Games. You need your own copy of GTA San Andreas.
+  Roma Launcher is a free fan-made GTA San Andreas multiplayer mod. It is not made by or affiliated with Rockstar Games. You need your own copy of GTA San Andreas.
 </div></footer>
 
 <script>
 (function () {
-  var OWNER = "chiazorbryan-crypto", REPO = "roma";
+  var OWNER = "chiazorbryan-crypto", REPO = "roma-launcher";
   var COUNTER = "https://github.com/" + OWNER + "/" + REPO + "/releases/download/counter/";
 
   // Visit counter: GitHub counts every download of a release file, so the page "downloads" a 1-pixel
