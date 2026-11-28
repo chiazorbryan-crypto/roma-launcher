@@ -26,6 +26,8 @@
 
 The full guide is in the zip (`HOW TO INSTALL AND PLAY.txt`).
 
+**Questions or comments?** [Ask here](https://chiazorbryan-crypto.github.io/roma-launcher/questions.html) - B0nX and other players answer.
+
 *Also searched as: Roma Luncher, Roma GTA SA, GTA SA LAN multiplayer, San Andreas co-op mod, GTA SA multiplayer host.*
 
 ## Disclaimer
