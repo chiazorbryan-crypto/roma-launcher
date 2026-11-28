@@ -1,0 +1,11 @@
+name: Leave a comment
+description: Ideas, feedback, or just say hi.
+labels: ["comment"]
+body:
+  - type: textarea
+    id: comment
+    attributes:
+      label: Your comment
+      placeholder: "What do you think of Roma Launcher? Anything you'd like added?"
+    validations:
+      required: true

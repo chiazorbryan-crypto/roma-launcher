@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roma Launcher questions &amp; comments - GTA San Andreas multiplayer help</title>
+<meta name="description" content="Ask a question, leave a comment or report a problem with Roma Launcher, the free GTA San Andreas multiplayer and co-op mod. Answers from the creator B0nX and other players.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="B0nX">
+<link rel="canonical" href="https://chiazorbryan-crypto.github.io/roma-launcher/questions.html">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --bg: #0d0c10; --panel: #17151d; --panel2: #1e1b26; --line: #2a2733; --text: #ece9f2; --dim: #a29db0;
+          --pink: #d64060; --pink2: #ff5d7f; --gold: #f2c14e; --green: #5fd38d; --blue: #7aa7ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color: var(--pink2); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav a.small { color: var(--text); text-decoration: none; font-size: 14px; opacity: .85; margin-left: 16px; }
+  nav a.small:hover { opacity: 1; }
+  h1 { margin: 26px 0 6px; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; font-weight: 900; }
+  h1 span { color: var(--pink); }
+  .intro { color: #d8d4e2; margin: 0 0 22px; max-width: 680px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 800; font-size: 15px; text-decoration: none; }
+  .btn.main { background: var(--pink); color: #fff; box-shadow: 0 8px 26px rgba(214,64,96,.3); }
+  .btn.main:hover { background: var(--pink2); }
+  .btn.ghost { color: var(--text); border: 1px solid #4a4556; }
+  .btn.ghost:hover { border-color: #6a6478; }
+  .note { color: var(--dim); font-size: 13px; margin: 0 0 30px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .tabs button { background: none; border: 0; color: var(--dim); font: inherit; font-size: 15px; font-weight: 600; padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button.on { color: var(--text); border-bottom-color: var(--pink); }
+  .tabs button .n { color: var(--dim); font-weight: 400; margin-left: 4px; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .item > button { all: unset; display: block; width: 100%; padding: 14px 18px; cursor: pointer; box-sizing: border-box; }
+  .item > button:hover { background: var(--panel2); }
+  .item > button:focus-visible { outline: 2px solid var(--pink2); outline-offset: -2px; }
+  .title { font-weight: 700; font-size: 17px; }
+  .sub { color: var(--dim); font-size: 13px; margin-top: 3px; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 99px; margin-right: 8px; vertical-align: 2px; }
+  .chip.question { background: rgba(122,167,255,.15); color: var(--blue); }
+  .chip.comment { background: rgba(242,193,78,.14); color: var(--gold); }
+  .chip.bug { background: rgba(214,64,96,.16); color: var(--pink2); }
+  .chip.answered { background: rgba(95,211,141,.14); color: var(--green); }
+  .chip.closed { background: rgba(162,157,176,.14); color: var(--dim); }
+  .body { display: none; padding: 0 18px 16px; border-top: 1px solid var(--line); }
+  .item.open .body { display: block; }
+  .post { padding-top: 14px; }
+  .post .who { font-size: 13px; color: var(--dim); margin-bottom: 4px; }
+  .post .who b { color: var(--text); }
+  .post .who .owner { color: var(--pink2); font-weight: 700; }
+  .post .txt { white-space: pre-wrap; word-wrap: break-word; }
+  .post .txt h4 { margin: 10px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); white-space: normal; }
+  .reply + .reply, .post + .reply { border-top: 1px dashed var(--line); margin-top: 12px; }
+  .reply { padding-left: 14px; border-left: 3px solid var(--line); }
+  .reply.by-owner { border-left-color: var(--pink); }
+  .actions { margin-top: 14px; font-size: 14px; }
+  .empty, .err, .loading { color: var(--dim); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 22px; text-align: center; }
+  .err { color: #ff9aa9; }
+  footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; padding: 26px 0 40px; margin-top: 50px; }
+  footer p { margin: 0 0 8px; }
+  footer .credit { color: var(--text); font-size: 15px; }
+  .title, .post .txt { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { nav a.small { margin-left: 10px; } .brand { letter-spacing: .04em; font-size: 14px; } .brand img { width: 28px; height: 28px; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="img/icon.png" alt="Roma Launcher icon">Roma Launcher</a>
+  <div><a class="small" href="./#faq">FAQ</a><a class="small" href="./#download">Download</a></div>
+</div></nav>
+
+<main class="wrap">
+  <h1>Questions <span>&amp; comments</span></h1>
+  <p class="intro">Stuck installing, hosting or joining? Got an idea or just want to say something? Post it here.
+    The creator, B0nX, and other players answer. Check the <a href="./#faq">FAQ</a> first, your answer might already be there.</p>
+  <div class="btns">
+    <a class="btn main" id="ask" href="#">Ask a question</a>
+    <a class="btn ghost" id="comment" href="#">Leave a comment</a>
+    <a class="btn ghost" id="bug" href="#">Report a problem</a>
+  </div>
+  <p class="note">Posts are kept on GitHub, where Roma Launcher is downloaded from. Posting needs a free GitHub account; reading doesn't.
+    Don't post passwords or personal info.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="on" data-f="all">All<span class="n" id="n-all"></span></button>
+    <button data-f="question">Questions<span class="n" id="n-question"></span></button>
+    <button data-f="comment">Comments<span class="n" id="n-comment"></span></button>
+    <button data-f="bug">Problems<span class="n" id="n-bug"></span></button>
+  </div>
+  <div id="list"><div class="loading">Loading posts…</div></div>
+</main>
+
+<footer><div class="wrap">
+  <p class="credit">Roma Launcher · created by <b>B0nX</b></p>
+  <p><b>Disclaimer:</b> Roma Launcher is an unofficial, fan-made mod. It is not made by, affiliated with or endorsed by Rockstar Games or Take-Two Interactive. It needs your own legal copy of the original GTA San Andreas to work - the game is not included. I do not own or claim any rights to Grand Theft Auto, GTA San Andreas or any of its assets, files, names or trademarks; they belong to their owners.</p>
+</div></footer>
+
+<script>
+(function () {
+  var OWNER = "chiazorbryan-crypto", REPO = "roma-launcher";
+  var GH = "https://github.com/" + OWNER + "/" + REPO, API = "https://api.github.com/repos/" + OWNER + "/" + REPO;
+  document.getElementById("ask").href = GH + "/issues/new?template=question.yml";
+  document.getElementById("comment").href = GH + "/issues/new?template=comment.yml";
+  document.getElementById("bug").href = GH + "/issues/new?template=problem.yml";
+
+  var list = document.getElementById("list"), items = [], filter = "all";
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function kind(it) {
+    var n = (it.labels || []).map(function (l) { return (l.name || "").toLowerCase(); });
+    if (n.indexOf("bug") >= 0) return "bug";
+    if (n.indexOf("comment") >= 0) return "comment";
+    return "question";
+  }
+  function when(d) { return new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+  var KIND = { question: "Question", comment: "Comment", bug: "Problem" };
+
+  // Issue-form text: "### Field" lines become small headings, "_No response_" is skipped. Plain text only (no HTML from posts).
+  function text(md) {
+    var box = el("div", "txt"), buf = [];
+    function flush() { var t = buf.join("\n").replace(/^\n+|\n+$/g, ""); if (t) box.appendChild(document.createTextNode(t + "\n")); buf = []; }
+    (md || "").replace(/\r/g, "").split("\n").forEach(function (line) {
+      var h = /^#{1,6}\s+(.*)$/.exec(line);
+      if (h) { flush(); box.appendChild(el("h4", null, h[1])); }
+      else if (line.trim() !== "_No response_") buf.push(line);
+    });
+    flush();
+    return box;
+  }
+  function post(who, date, body, isOwner, cls) {
+    var p = el("div", cls);
+    var w = el("div", "who"); var b = el("b", null, who); w.appendChild(b);
+    if (isOwner) w.appendChild(el("span", "owner", " · creator"));
+    w.appendChild(document.createTextNode(" · " + when(date)));
+    p.appendChild(w); p.appendChild(text(body));
+    return p;
+  }
+
+  function render() {
+    var counts = { all: items.length, question: 0, comment: 0, bug: 0 };
+    items.forEach(function (it) { counts[kind(it)]++; });
+    Object.keys(counts).forEach(function (k) { document.getElementById("n-" + k).textContent = counts[k] ? "(" + counts[k] + ")" : ""; });
+    list.textContent = "";
+    var shown = items.filter(function (it) { return filter === "all" || kind(it) === filter; });
+    if (!shown.length) {
+      var e = el("div", "empty", filter === "all" ? "No posts yet. Be the first to ask a question!" : "Nothing here yet.");
+      list.appendChild(e); return;
+    }
+    shown.forEach(function (it) {
+      var k = kind(it), box = el("div", "item"), head = el("button");
+      head.setAttribute("aria-expanded", "false");
+      var t = el("div", "title");
+      t.appendChild(el("span", "chip " + k, KIND[k]));
+      if (it.state === "closed") t.appendChild(el("span", "chip " + (k === "question" ? "answered" : "closed"), k === "question" ? "Answered" : "Closed"));
+      t.appendChild(document.createTextNode(it.title));
+      head.appendChild(t);
+      head.appendChild(el("div", "sub", (it.user ? it.user.login : "someone") + " · " + when(it.created_at) + " · " +
+        (it.comments === 1 ? "1 reply" : it.comments + " replies")));
+      var body = el("div", "body");
+      box.appendChild(head); box.appendChild(body);
+      head.addEventListener("click", function () {
+        var open = box.classList.toggle("open");
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && !body.dataset.done) { body.dataset.done = "1"; fill(it, body); }
+      });
+      list.appendChild(box);
+    });
+  }
+
+  function fill(it, body) {
+    body.appendChild(post(it.user ? it.user.login : "someone", it.created_at, it.body, it.user && it.user.login === OWNER, "post"));
+    var more = el("div"); body.appendChild(more);
+    var link = el("div", "actions"), a = el("a", null, it.comments ? "Reply on GitHub →" : "Answer on GitHub →");
+    a.href = it.html_url; a.target = "_blank"; a.rel = "noopener"; link.appendChild(a);
+    if (!it.comments) { body.appendChild(link); return; }
+    more.appendChild(el("div", "sub", "Loading replies…"));
+    get(it.comments_url + "?per_page=100").then(function (cs) {
+      more.textContent = "";
+      cs.forEach(function (c) {
+        var own = c.user && c.user.login === OWNER;
+        more.appendChild(post(c.user ? c.user.login : "someone", c.created_at, c.body, own, "post reply" + (own ? " by-owner" : "")));
+      });
+      body.appendChild(link);
+    }).catch(function (e) { more.textContent = ""; more.appendChild(el("div", "sub", "Couldn't load the replies (" + e.message + ").")); body.appendChild(link); });
+  }
+
+  // GitHub allows 60 requests an hour per network without logging in, so keep a copy for a few minutes.
+  function get(url) {
+    var key = "roma_q_" + url, now = Date.now();
+    try { var c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && now - c.t < 180000) return Promise.resolve(c.d); } catch (e) {}
+    return fetch(url, { headers: { Accept: "application/vnd.github+json" } }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? "GitHub is busy for this network - try again in a while" : "GitHub said " + r.status);
+      return r.json();
+    }).then(function (d) { try { sessionStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) {} return d; });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (x) { x.classList.toggle("on", x === b); });
+      filter = b.getAttribute("data-f"); render();
+    });
+  });
+
+  get(API + "/issues?state=all&per_page=100&sort=updated")
+    .then(function (d) { items = d.filter(function (it) { return !it.pull_request; }); render(); })
+    .catch(function (e) {
+      list.textContent = "";
+      var x = el("div", "err", "Couldn't load the posts: " + e.message + ". ");
+      var a = el("a", null, "See them on GitHub"); a.href = GH + "/issues?q=is%3Aissue"; x.appendChild(a);
+      list.appendChild(x);
+    });
+})();
+</script>
+</body>
+</html>

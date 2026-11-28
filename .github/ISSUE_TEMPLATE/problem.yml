@@ -1,0 +1,41 @@
+name: Report a problem
+description: Something doesn't work - a crash, can't connect, something looks wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: "e.g. The game crashes when my friend gets in my car."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be made to happen again? (optional)
+      placeholder: "1. Host a game  2. Friend joins  3. ..."
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How were you playing?
+      options:
+        - Same Wi-Fi / router
+        - Hotspot from a PC
+        - Phone hotspot
+        - Online (join code)
+  - type: input
+    id: version
+    attributes:
+      label: Roma Launcher version
+      placeholder: "e.g. v1.1.0"
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods in your game (optional)
+      placeholder: "e.g. VHud, SkyGfx, CLEO scripts..."
+  - type: textarea
+    id: log
+    attributes:
+      label: roma.log (optional)
+      description: "In your GTA folder: modloader\\Roma Launcher\\roma.log - paste the last part here."
+      render: text

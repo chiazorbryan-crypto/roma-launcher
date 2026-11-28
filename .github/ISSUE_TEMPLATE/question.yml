@@ -1,0 +1,29 @@
+name: Ask a question
+description: Anything about Roma Launcher - installing, hosting, joining, online play, mods.
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: "Check the [FAQ](https://chiazorbryan-crypto.github.io/roma-launcher/#faq) first - your answer might be there. Don't post passwords or personal info."
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      placeholder: "e.g. How do I play with a friend in another city?"
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How are you playing? (optional)
+      options:
+        - Same Wi-Fi / router
+        - Hotspot from a PC
+        - Phone hotspot
+        - Online (join code)
+        - Haven't played yet
+  - type: input
+    id: version
+    attributes:
+      label: Roma Launcher version (optional)
+      placeholder: "e.g. v1.1.0"
