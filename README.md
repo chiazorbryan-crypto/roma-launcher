@@ -2,13 +2,14 @@
 
 *Created by **B0nX**.*
 
-**Roma Launcher** is a free **GTA San Andreas multiplayer** mod: host or join a **GTA SA co-op** game with up to 3 players on the same **Wi-Fi, hotspot or LAN cable**. No internet, no servers, no accounts.
+**Roma Launcher** is a free **GTA San Andreas multiplayer** mod: host or join a **GTA SA co-op** game with up to 3 players **online with a join code**, or on the same **Wi-Fi, hotspot or LAN cable** (no internet needed). No accounts.
 
 **Website:** https://chiazorbryan-crypto.github.io/roma-launcher/
 **Download:** [Roma-Launcher.zip](https://github.com/chiazorbryan-crypto/roma-launcher/releases/latest/download/Roma-Launcher.zip)
 
 ## Features
 - Host a GTA SA multiplayer game in one click; friends on your network find it and join.
+- **Online:** pick "Online (join code)", host, and send friends the code - they play from anywhere, no router setup.
 - Each player keeps their own single-player save, story, money, weapons and wanted level.
 - Ride in each other's cars: right doors = passenger, back-left = back seat, driver's door = real carjack.
 - Car damage matches in every game (dents, doors, bumpers, tyres, lights, smoke, dirt), including damage you do to a friend's car.
